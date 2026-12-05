@@ -18,8 +18,11 @@ The 한국어 / English pill in the top bar swaps text from a dictionary in the 
 - Conventions: people, organization and event names stay in Latin script; puzzle names are Korean with the English in parentheses when English is the established term (e.g. 모자 타일 (Hat Tiles)); "kids experiencing homelessness" → 주거 불안정을 겪는 아이들; polite 합니다체 throughout. Dates: `Nov 2026` → `2026년 11월`.
 - English is the default for every visitor; there is no browser-language auto-detection. Keep it that way unless Nathan asks.
 
-## Timeline rules
-- `<li>` entries in `.timeline` are in date order. Things that have happened use past/present tense and a plain `<li>`. Planned things carry `class="next"` (dashed marker) and say "planned" / "coming up" in the text. Flip wording and class only when Nathan confirms something happened.
+## History section rules
+- Layout: five highlight tiles (`.hl`), then year tabs (`.yr-tabs`, buttons `#tab-yr-2025`, `#tab-yr-2026`, `#tab-yr-next`) controlling panels (`.yr-panel` `#yr-2025`, `#yr-2026`, `#yr-next`), each holding an `<ol class="timeline">`. The tab script sits just above the language script.
+- Year panels list milestones **newest first**. The "What's next" panel lists planned items **soonest first**; they carry `class="next"` (dashed marker) and say "planned" / "coming up". When Nathan confirms a planned item happened, move it into its year panel (at the top), drop `class="next"`, and switch it to past/present tense.
+- The current year's tab is the one open by default (`aria-selected="true"`, its panel without `hidden`; the others get `tabindex="-1"` and `hidden`). When the first milestone of a new year arrives, add a new tab + panel for that year and make it the default.
+- Highlight tiles hold running numbers (kits delivered, grants, Davidson, videos, partners count). Update them whenever a delivery, grant, video or partner card changes, along with their `KO` entries.
 - Link organizations on first mention (`target="_blank" rel="noopener"`).
 
 ## Content rules Nathan has set
